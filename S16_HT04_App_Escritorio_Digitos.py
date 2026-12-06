@@ -34,21 +34,27 @@ def preprocesar(imagen):
 
     # Separar el numero del fondo
     binaria = cv2.adaptiveThreshold(
-        gris,
-        255,
-        cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
-        cv2.THRESH_BINARY_INV,
-        31,
-        18
-    )
+    gris,
+    255,
+    cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
+    cv2.THRESH_BINARY_INV,
+    31,
+    7
+)
 
     # Eliminar ruido y lineas delgadas
+    kernel = cv2.getStructuringElement(
+    cv2.MORPH_ELLIPSE, (3, 3)
+)
+
     kernel = cv2.getStructuringElement(
         cv2.MORPH_ELLIPSE, (3, 3)
     )
 
     binaria = cv2.morphologyEx(
-        binaria, cv2.MORPH_OPEN, kernel
+        binaria,
+        cv2.MORPH_CLOSE,
+        kernel
     )
 
     # Detectar contornos
